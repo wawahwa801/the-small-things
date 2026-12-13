@@ -1,0 +1,53 @@
+name: TheSmallThings
+options:
+  bundleIdPrefix: local.thesmallthings
+  deploymentTarget:
+    macOS: "14.0"
+configFiles:
+  Debug: Config/Secrets.xcconfig
+  Release: Config/Secrets.xcconfig
+packages:
+  SmallThingsCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    MARKETING_VERSION: "1.3"
+    CURRENT_PROJECT_VERSION: "4"
+targets:
+  TheSmallThings:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - path: Extension/Resources/table.js
+        buildPhase: resources
+      - path: Extension/Resources/citation.js
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.thesmallthings.app
+        INFOPLIST_FILE: App/Info.plist
+    dependencies:
+      - target: TheSmallThingsExtension
+        embed: true
+        codeSign: true
+      - package: SmallThingsCore
+  TheSmallThingsExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Extension/SafariWebExtensionHandler.swift
+      - path: Extension/Resources
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.thesmallthings.app.extension
+        INFOPLIST_FILE: Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extension/Extension.entitlements
+    dependencies:
+      - package: SmallThingsCore

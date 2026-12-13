@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Small Things</title>
+<link rel="stylesheet" href="workbench.css">
+</head>
+<body>
+<header>
+  <h1>The Small Things</h1>
+  <nav id="tabs" aria-label="Tools">
+    <button data-tab="name">Name a file</button>
+    <button data-tab="pdf">PDF tools</button>
+    <button data-tab="image">Image tools</button>
+    <button data-tab="citation">Copy as citation</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+<main>
+  <section id="name" hidden>
+    <h2>Name a file</h2>
+    <div class="drop" data-input="nameFile">Drop a file here, or click to choose one</div>
+    <input type="file" id="nameFile" hidden>
+    <div class="grid">
+      <label>Class <select id="nameClass"></select></label>
+      <label>Title <input id="nameTitle" placeholder="Lab 3"></label>
+      <label>Version <input id="nameVersion" placeholder="2"></label>
+    </div>
+    <p class="preview" id="namePreview"></p>
+    <button class="primary" id="nameGo" disabled>Save</button>
+    <p class="result" id="nameResult" role="status"></p>
+  </section>
+
+  <section id="pdf" hidden>
+    <h2>PDF tools</h2>
+    <div class="drop" data-input="pdfFiles">Drop PDFs here, or click to choose them</div>
+    <input type="file" id="pdfFiles" accept="application/pdf,.pdf" multiple hidden>
+    <ol id="pdfList" class="files"></ol>
+    <div class="actions">
+      <button class="primary" id="pdfMerge" disabled>Merge in this order</button>
+      <button id="pdfCompress" disabled>Compress first file</button>
+    </div>
+    <div class="grid">
+      <label>Pages to keep from the first file <input id="pdfPages" placeholder="1-3, 5"></label>
+    </div>
+    <button id="pdfExtract" disabled>Save those pages</button>
+    <p class="result" id="pdfResult" role="status"></p>
+  </section>
+
+  <section id="image" hidden>
+    <h2>Image tools</h2>
+    <div class="drop" data-input="imageFile">Drop an image here, or click to choose one</div>
+    <input type="file" id="imageFile" accept="image/*" hidden>
+    <p class="preview" id="imageName"></p>
+    <div class="grid">
+      <label>Largest file size (MB) <input id="imageMB" type="number" min="0.01" step="0.1" value="2"></label>
+      <label>Longest side (px, optional) <input id="imageSide" type="number" min="1" placeholder="1600"></label>
+      <label>Format
+        <select id="imageFormat"><option value="jpeg">JPEG</option><option value="png">PNG</option></select>
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="imageGo" disabled>Save resized image</button>
+      <button id="imageTransparent" disabled>Remove background</button>
+    </div>
+    <p class="result" id="imageResult" role="status"></p>
+  </section>
+
+  <section id="citation" hidden>
+    <h2>Copy as citation</h2>
+    <form id="citationForm">
+      <div class="grid">
+        <label>Web link <input id="citationURL" type="url" placeholder="https://example.com/article"></label>
+        <label>Citation style <select id="citationStyle"><option value="apa">APA 7</option><option value="mla">MLA 9</option></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="citationPaste">Use clipboard link</button>
+        <button type="button" id="citationDetails" disabled>Load page details</button>
+        <button type="button" id="citationLink" disabled>Copy link</button>
+      </div>
+      <div class="grid">
+        <label>Page title <input id="citationTitle" aria-describedby="citationTitleHelp"></label>
+        <label>Website name <input id="citationSite"></label>
+        <label>Author <input id="citationAuthor" aria-describedby="citationAuthorHelp"></label>
+        <label>Publication date <input id="citationDate" placeholder="YYYY-MM-DD"></label>
+        <label id="citationPublisherLabel" hidden>Publisher <input id="citationPublisher"></label>
+        <label>Access date (optional) <input id="citationAccessed" type="date"></label>
+      </div>
+      <p class="help" id="citationTitleHelp">Use sentence case for an APA 7 webpage title.</p>
+      <p class="help" id="citationAuthorHelp">For personal names, use Last, First. Separate multiple authors with a semicolon.</p>
+      <label class="check"><input type="checkbox" id="citationOrganization"> Author is an organization</label>
+      <div id="citationPreview" class="preview"></div>
+      <button class="primary" id="citationCopy" type="submit" disabled>Copy citation</button>
+      <p class="result" id="citationResult" role="status"></p>
+    </form>
+  </section>
+
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <label class="check"><input type="checkbox" id="setBubble"> Show ••• only when right-clicking a selection, link, or image</label>
+    <p class="help">The hotkey is Control + S.</p>
+
+    <h3>File naming</h3>
+    <div class="grid">
+      <label>Your name <input id="setName"></label>
+      <label>Pattern <input id="setTemplate"></label>
+    </div>
+    <p class="help">You can use {class}, {title}, {name}, and {version}.</p>
+    <label>Classes, one per line <textarea id="setClasses" rows="5" placeholder="Physics&#10;Math"></textarea></label>
+    <p class="help">Choose the main class folder in the <button class="link" id="openApp">The Small Things app</button>.</p>
+
+    <h3>Form profiles</h3>
+    <p class="help">Saved unencrypted in Safari's extension storage, so don't add passwords or card numbers.</p>
+    <div id="profiles"></div>
+    <button id="addProfile">Add profile</button>
+    <p class="result" id="settingsResult" role="status"></p>
+  </section>
+</main>
+<script src="citation.js"></script>
+<script src="workbench.js"></script>
+</body>
+</html>

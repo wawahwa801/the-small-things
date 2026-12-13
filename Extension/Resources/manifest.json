@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "The Small Things",
+  "description": "Quick tools for citations, reminders, tables, screen text, forms, files, and images.",
+  "version": "1.3",
+  "icons": {
+    "48": "icon-48.png",
+    "64": "icon-64.png",
+    "96": "icon-96.png",
+    "128": "icon-128.png",
+    "256": "icon-256.png",
+    "512": "icon-512.png"
+  },
+  "action": {
+    "default_title": "The Small Things (Control + S)",
+    "default_icon": { "16": "icon-16.png", "19": "icon-19.png", "32": "icon-32.png", "38": "icon-38.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "toggle-palette": {
+      "suggested_key": { "mac": "MacCtrl+S" },
+      "description": "Open The Small Things"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["table.js", "citation.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["activeTab", "contextMenus", "nativeMessaging", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"]
+}
